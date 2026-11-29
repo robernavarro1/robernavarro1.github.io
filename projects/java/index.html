@@ -1,0 +1,298 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java Data Structures | Roberto Navarro Mercado</title>
+<style>body{font-family:Arial,sans-serif;max-width:900px;margin:0 auto;padding:24px;color:#26313a;background:#f7f5f2}
+h1,h2{font-family:Georgia,serif;color:#1f3a4d} pre{background:#1f2a33;color:#e8eef2;padding:16px;border-radius:8px;overflow-x:auto;font-size:13px;line-height:1.45} a{color:#1f3a4d}</style></head>
+<body><p><a href="../../index.html#work">&larr; Back to my portfolio</a></p>
+<h1>Java Data Structures</h1>
+<p><strong>Circular array queue</strong> (Queue, ArrayQueue, exceptions, CharacterQueueDemo) and <strong>String as a singly linked list</strong> (CharacterNode, StringList).</p>
+<p><a href="#Queue.java">Queue.java</a> · <a href="#ArrayQueue.java">ArrayQueue.java</a> · <a href="#QueueOverflowException.java">QueueOverflowException.java</a> · <a href="#EmptyQueueException.java">EmptyQueueException.java</a> · <a href="#CharacterQueueDemo.java">CharacterQueueDemo.java</a> · <a href="#CharacterNode.java">CharacterNode.java</a> · <a href="#StringList.java">StringList.java</a></p>
+<h2 id="Queue.java">Queue.java</h2><pre><code>/**
+ * Generic FIFO queue interface (classroom Queues 2 version).
+ * Note: size() is NOT declared here; it is added only in ArrayQueue.
+ */
+public interface Queue&lt;E&gt; {
+    void add(E element);   // add to rear
+    E remove();            // remove from front
+    E element();           // read front without removing
+    boolean isEmpty();
+}
+</code></pre><h2 id="ArrayQueue.java">ArrayQueue.java</h2><pre><code>/**
+ * Circular array implementation of a generic queue.
+ *  - front: index of the item at the front (next to be removed)
+ *  - rear : index where the next item will be added
+ *  - unused array cells hold null
+ * Assignment 6 changes: capacity set to 30, new field count, new method size().
+ */
+public class ArrayQueue&lt;E&gt; implements Queue&lt;E&gt; {
+
+    private static final int CAPACITY = 30;   // Assignment 6: capacity 30
+
+    private E[] q;
+    private int front;
+    private int rear;
+    private int count;                        // Assignment 6: number of items stored
+
+    @SuppressWarnings(&quot;unchecked&quot;)
+    public ArrayQueue() {
+        q = (E[]) new Object[CAPACITY];
+        front = 0;
+        rear = 0;
+        count = 0;                            // Assignment 6
+    }
+
+    @Override
+    public void add(E element) {
+        if (isFull()) {
+            throw new QueueOverflowException(&quot;Cannot add &quot; + element + &quot;: queue is full&quot;);
+        }
+        q[rear] = element;
+        rear = (rear + 1) % q.length;         // wrap around to index 0 after the last cell
+        count++;                              // only after a successful insert
+    }
+
+    @Override
+    public E remove() {
+        if (isEmpty()) {
+            throw new EmptyQueueException(&quot;Cannot remove: queue is empty&quot;);
+        }
+        E item = q[front];
+        q[front] = null;                      // mark the cell as unused (no shifting)
+        front = (front + 1) % q.length;       // wrap around
+        count--;                              // only after a successful removal
+        return item;
+    }
+
+    @Override
+    public E element() {
+        if (isEmpty()) {
+            throw new EmptyQueueException(&quot;Cannot read element: queue is empty&quot;);
+        }
+        return q[front];
+    }
+
+    @Override
+    public boolean isEmpty() {
+        return q[front] == null;
+    }
+
+    public boolean isFull() {
+        return q[rear] != null;
+    }
+
+    /** Assignment 6: returns the number of items currently in the queue. */
+    public int size() {
+        return count;
+    }
+}
+</code></pre><h2 id="QueueOverflowException.java">QueueOverflowException.java</h2><pre><code>/** Thrown when add() is called on a full queue. */
+public class QueueOverflowException extends RuntimeException {
+    private static final long serialVersionUID = 1L;
+
+    public QueueOverflowException() {
+        super(&quot;Queue is full&quot;);
+    }
+
+    public QueueOverflowException(String message) {
+        super(message);
+    }
+}
+</code></pre><h2 id="EmptyQueueException.java">EmptyQueueException.java</h2><pre><code>/** Thrown when remove() or element() is called on an empty queue. */
+public class EmptyQueueException extends RuntimeException {
+    private static final long serialVersionUID = 1L;
+
+    public EmptyQueueException() {
+        super(&quot;Queue is empty&quot;);
+    }
+
+    public EmptyQueueException(String message) {
+        super(message);
+    }
+}
+</code></pre><h2 id="CharacterQueueDemo.java">CharacterQueueDemo.java</h2><pre><code>/**
+ * B5: prints a word one character per line using ArrayQueue&lt;Character&gt;.
+ */
+public class CharacterQueueDemo {
+
+    public static void main(String[] args) {
+        printOneCharacterPerLine(&quot;CAT&quot;);
+        System.out.println(&quot;-----&quot;);
+        printOneCharacterPerLine(&quot;Dominican&quot;);   // another word (30 characters or fewer)
+    }
+
+    public static void printOneCharacterPerLine(String text) {
+        ArrayQueue&lt;Character&gt; characters = new ArrayQueue&lt;Character&gt;();
+
+        // First loop: store each character, first to last
+        for (int i = 0; i &lt; text.length(); i++) {
+            characters.add(text.charAt(i));
+        }
+
+        // Second loop: remove and print until the queue is empty
+        while (!characters.isEmpty()) {
+            System.out.println(characters.remove());
+        }
+    }
+}
+</code></pre><h2 id="CharacterNode.java">CharacterNode.java</h2><pre><code>/**
+ * One node of a singly linked list that stores a single character.
+ */
+public class CharacterNode {
+
+    private char data;            // the character stored in this node
+    private CharacterNode next;   // reference to the next node (null if this is the last one)
+
+    public CharacterNode(char data) {
+        this.data = data;
+        this.next = null;
+    }
+
+    public CharacterNode(char data, CharacterNode next) {
+        this.data = data;
+        this.next = next;
+    }
+
+    public char getData() {
+        return data;
+    }
+
+    public void setData(char data) {
+        this.data = data;
+    }
+
+    public CharacterNode getNext() {
+        return next;
+    }
+
+    public void setNext(CharacterNode next) {
+        this.next = next;
+    }
+}
+</code></pre><h2 id="StringList.java">StringList.java</h2><pre><code>/**
+ * Represents a String as a singly linked list of CharacterNodes,
+ * one node per character (spaces included).
+ */
+public class StringList {
+
+    private CharacterNode first;   // first node, or null when the list is empty
+
+    /** Creates an empty list. */
+    public StringList() {
+        first = null;
+    }
+
+    /** Creates one node per character of text, in the same order. */
+    public StringList(String text) {
+        first = null;
+        if (text == null || text.isEmpty()) {
+            return;
+        }
+        first = new CharacterNode(text.charAt(0));
+        CharacterNode last = first;
+        for (int i = 1; i &lt; text.length(); i++) {
+            CharacterNode newNode = new CharacterNode(text.charAt(i));
+            last.setNext(newNode);   // link the new node after the current last node
+            last = newNode;          // the new node becomes the last node
+        }
+    }
+
+    /** Returns the number of nodes in the list. */
+    public int length() {
+        int count = 0;
+        CharacterNode current = first;
+        while (current != null) {
+            count++;
+            current = current.getNext();
+        }
+        return count;
+    }
+
+    /** Returns the 0-based index of the first x, or -1 if x is not found. */
+    public int indexOf(char x) {
+        int index = 0;
+        CharacterNode current = first;
+        while (current != null) {
+            if (current.getData() == x) {
+                return index;
+            }
+            index++;
+            current = current.getNext();
+        }
+        return -1;
+    }
+
+    /** Changes every occurrence of s to d (changes data, not links). */
+    public void replace(char s, char d) {
+        CharacterNode current = first;
+        while (current != null) {
+            if (current.getData() == s) {
+                current.setData(d);
+            }
+            current = current.getNext();
+        }
+    }
+
+    /** Returns how many times x occurs in the list. */
+    public int charCount(char x) {
+        int count = 0;
+        CharacterNode current = first;
+        while (current != null) {
+            if (current.getData() == x) {
+                count++;
+            }
+            current = current.getNext();
+        }
+        return count;
+    }
+
+    /** Returns a normal Java String with all the characters in the list. */
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        CharacterNode current = first;
+        while (current != null) {
+            sb.append(current.getData());
+            current = current.getNext();
+        }
+        return sb.toString();
+    }
+
+    /** Tests for Part B5. */
+    public static void main(String[] args) {
+        System.out.println(&quot;=== Test 1: CharacterNode ===&quot;);
+        CharacterNode node = new CharacterNode(&#x27;Z&#x27;);
+        System.out.println(&quot;Node data: &quot; + node.getData());
+        System.out.println(&quot;Node next is null: &quot; + (node.getNext() == null));
+
+        System.out.println(&quot;\n=== Test 2: Empty constructor ===&quot;);
+        StringList empty = new StringList();
+        System.out.println(&quot;toString(): \&quot;&quot; + empty + &quot;\&quot;&quot;);
+        System.out.println(&quot;length(): &quot; + empty.length() + &quot; (expected 0)&quot;);
+        System.out.println(&quot;indexOf(&#x27;a&#x27;): &quot; + empty.indexOf(&#x27;a&#x27;) + &quot; (expected -1)&quot;);
+
+        System.out.println(&quot;\n=== Test 3: String constructor ===&quot;);
+        StringList list = new StringList(&quot;Hello World&quot;);
+        System.out.println(&quot;toString(): \&quot;&quot; + list + &quot;\&quot; (expected \&quot;Hello World\&quot;)&quot;);
+        System.out.println(&quot;length(): &quot; + list.length() + &quot; (expected 11, the space counts)&quot;);
+
+        System.out.println(&quot;\n=== Test 4: indexOf() ===&quot;);
+        System.out.println(&quot;indexOf(&#x27;W&#x27;): &quot; + list.indexOf(&#x27;W&#x27;) + &quot; (expected 6, found)&quot;);
+        System.out.println(&quot;indexOf(&#x27;o&#x27;): &quot; + list.indexOf(&#x27;o&#x27;) + &quot; (expected 4, first match)&quot;);
+        System.out.println(&quot;indexOf(&#x27; &#x27;): &quot; + list.indexOf(&#x27; &#x27;) + &quot; (expected 5, space)&quot;);
+        System.out.println(&quot;indexOf(&#x27;z&#x27;): &quot; + list.indexOf(&#x27;z&#x27;) + &quot; (expected -1, not found)&quot;);
+
+        System.out.println(&quot;\n=== Test 5: charCount() ===&quot;);
+        System.out.println(&quot;charCount(&#x27;l&#x27;): &quot; + list.charCount(&#x27;l&#x27;) + &quot; (expected 3)&quot;);
+        System.out.println(&quot;charCount(&#x27;o&#x27;): &quot; + list.charCount(&#x27;o&#x27;) + &quot; (expected 2)&quot;);
+        System.out.println(&quot;charCount(&#x27;x&#x27;): &quot; + list.charCount(&#x27;x&#x27;) + &quot; (expected 0)&quot;);
+
+        System.out.println(&quot;\n=== Test 6: replace() with repeated characters ===&quot;);
+        list.replace(&#x27;l&#x27;, &#x27;L&#x27;);
+        System.out.println(&quot;After replace(&#x27;l&#x27;, &#x27;L&#x27;): \&quot;&quot; + list + &quot;\&quot; (expected \&quot;HeLLo WorLd\&quot;)&quot;);
+        System.out.println(&quot;charCount(&#x27;L&#x27;): &quot; + list.charCount(&#x27;L&#x27;) + &quot; (expected 3)&quot;);
+        System.out.println(&quot;length(): &quot; + list.length() + &quot; (expected 11, no nodes added or removed)&quot;);
+        list.replace(&#x27;q&#x27;, &#x27;Q&#x27;);
+        System.out.println(&quot;After replace(&#x27;q&#x27;, &#x27;Q&#x27;): \&quot;&quot; + list + &quot;\&quot; (no change expected)&quot;);
+    }
+}
+</code></pre>
+</body></html>

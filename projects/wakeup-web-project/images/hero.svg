@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-labelledby="t">
+  <title id="t">Sun rising over calm mountains</title>
+  <rect width="400" height="260" fill="#fdf3e7"/>
+  <circle cx="200" cy="150" r="70" fill="#f4a261"/>
+  <path d="M0 200 L90 120 L160 180 L240 100 L330 170 L400 130 L400 260 L0 260 Z" fill="#2a9d8f"/>
+  <path d="M0 230 L120 170 L220 220 L310 180 L400 210 L400 260 L0 260 Z" fill="#264653"/>
+</svg>

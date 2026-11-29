@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WakeUp | For Professionals</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <span class="logo">WakeUp</span>
+    <nav class="nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="page2.html" class="active">For Professionals</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Section 1: benefits -->
+    <section class="pro-intro">
+      <div>
+        <h1>Grow your practice with WakeUp</h1>
+        <p>Create your profile and let new clients in your area find you.</p>
+        <ul class="check-list">
+          <li>A public profile with your services and area</li>
+          <li>Clients can contact you directly</li>
+          <li>Appear in rankings and searches by area</li>
+        </ul>
+      </div>
+      <img src="images/meditation.svg" alt="Illustration of a person meditating" class="pro-img">
+    </section>
+
+    <!-- Section 2: services table -->
+    <section class="services">
+      <h2>Disciplines on the platform</h2>
+      <table class="service-table">
+        <thead>
+          <tr><th>Discipline</th><th>What it is</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Yoga</td><td>Movement and breathing practice for body and mind</td></tr>
+          <tr><td>Reiki</td><td>Energy-based relaxation therapy</td></tr>
+          <tr><td>Meditation</td><td>Guided sessions to calm the mind</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Section 3: FAQ with show/hide (JavaScript) -->
+    <section class="faq">
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleAnswer('a1')">Who can join WakeUp?</button>
+        <p id="a1" class="faq-answer hidden">Any holistic wellness professional, such as yoga teachers, Reiki practitioners or meditation guides.</p>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleAnswer('a2')">Where is WakeUp available?</button>
+        <p id="a2" class="faq-answer hidden">We are currently focused on Madrid, Spain.</p>
+      </div>
+    </section>
+
+    <!-- Section 4: contact form -->
+    <section class="contact">
+      <h2>Want to join?</h2>
+      <form class="contact-form" onsubmit="return sendForm(event)">
+        <label for="name">Name</label>
+        <input type="text" id="name" required>
+        <label for="discipline">Your discipline</label>
+        <input type="text" id="discipline" placeholder="e.g. Yoga" required>
+        <button type="submit" class="button">Send</button>
+        <p id="formMsg" class="form-msg"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 WakeUp &middot; CPSC 280 Final Project &middot; Roberto Navarro Mercado</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

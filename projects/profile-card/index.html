@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Profile Box</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font: 16px/1.4 Arial, sans-serif;
+      background: #dfe7ee;
+    }
+
+    .card {
+      width: 330px;
+      background: #fff;
+      border: 1px solid #ccd6dd;
+      margin: 18px;
+      border-radius: 8px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    .banner {
+      background: #000;
+      color: #fff;
+      padding: 24px 16px;
+      text-align: center;
+      font-weight: 800;
+      letter-spacing: 1px;
+      height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    .profile-row {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      padding: 0 16px 14px;
+      margin-top: -44px;
+      padding-left: 20px;
+    }
+
+    .avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: #caa27a;
+      border: 6px solid #fff;
+      box-shadow: 0 0 0 1px #ccd6dd;
+    }
+
+    .name-block {
+      padding: 12px 0;
+      flex: 1;
+      align-self: flex-end; /* keeps the name below the black banner */
+      padding-bottom: 2px;
+    }
+
+    .name {
+      font-weight: 800;
+      line-height: 1.2;
+      font-size: 18px;
+    }
+
+    .handle {
+      color: #657786;
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
+    .counts {
+      border-top: 1px solid #e1e8ed;
+      padding: 14px 8px;
+      text-align: center;
+      display: flex;
+      gap: 8px;
+    }
+
+    .counts > div {
+      flex: 1 1 0;
+    }
+
+    .label {
+      color: #657786;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .value {
+      color: #1da1f2;
+      display: block;
+      margin-top: 4px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="banner">Code &amp; Clean Sheets</div>
+
+    <div class="profile-row">
+      <div class="avatar"></div>
+      <div class="name-block">
+        <div class="name">Roberto Navarro</div>
+        <div class="handle">@robertonavarro</div>
+      </div>
+    </div>
+
+    <div class="counts">
+      <div>
+        <div class="label">Tweets</div>
+        <span class="value">1284</span>
+      </div>
+      <div>
+        <div class="label">Following</div>
+        <span class="value">412</span>
+      </div>
+      <div>
+        <div class="label">Followers</div>
+        <span class="value">967</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

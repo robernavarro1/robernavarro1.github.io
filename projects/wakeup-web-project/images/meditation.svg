@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" role="img" aria-labelledby="t2">
+  <title id="t2">Person meditating in a calm pose</title>
+  <rect width="300" height="220" rx="16" fill="#e9f5f3"/>
+  <circle cx="150" cy="60" r="22" fill="#264653"/>
+  <path d="M150 85 C120 85 110 120 112 140 L188 140 C190 120 180 85 150 85 Z" fill="#2a9d8f"/>
+  <path d="M70 165 C100 140 200 140 230 165 C200 180 100 180 70 165 Z" fill="#264653"/>
+  <circle cx="150" cy="60" r="40" fill="none" stroke="#f4a261" stroke-width="3" opacity="0.6"/>
+</svg>
